@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Рейтинг спортсменов</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #111827;
+      color: white;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    .card {
+      background: #1f2937;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>🏆 Рейтинг спортсменов</h1>
+
+  <div class="card">1. Артём — 1520 очков</div>
+  <div class="card">2. Никита — 1490 очков</div>
+  <div class="card">3. Даниил — 1430 очков</div>
+
+  <button class="btn" onclick="sendToBot()">Отправить в бота</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function sendToBot() {
+      tg.sendData(JSON.stringify({
+        action: "rating_opened",
+        source: "miniapp",
+        time: Date.now()
+      }));
+    }
+  </script>
+</body>
+</html>
